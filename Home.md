@@ -1,1 +1,67 @@
-Welcome to the webcave wiki!
+# WebCAVE
+
+Browser-based cluster rendering for CAVEs, tiled display walls and other multi-screen immersive environments.
+
+![The WebCAVE simulator driving a four-screen CAVE: front, left, right and floor tiles, and a 3D overview of the installation with the tracked head](images/simulator.jpg)
+
+A **Manager** owns the clock, the frame counter, the tracked head pose and the navigation. Each display is driven by a **Node**, a browser window that receives the frame state, renders its screen with an off-axis (head-tracked) projection and acknowledges. A **Simulator** runs the whole cluster in one page on a laptop, or connects to a live Manager as a controller that mirrors and drives the real cluster. The same code runs in all of them.
+
+## Features
+
+- CAVE and tiled-wall installations described in JSON, by screen corners or by placement, with a generated schema
+- Off-axis projection per screen from a head position; navigation moves the CAVE through the virtual world
+- Frame barrier synchronization between Manager and Nodes, with a loose mode fallback
+- Stereo output packing: mono, side-by-side, top-bottom, row, column and checkerboard interleaved, red-cyan anaglyph (Dubois and black-and-white), frame-sequential (experimental)
+- Applications behind a minimal contract, one folder each, auto-discovered: animated shapes, glTF models, OpenVDB volumes and point clouds decoded in the browser, MapLibre maps spread across a wall with a shared interactive camera, and a port of Crayoland, the original CAVE demo, with its bees, butterflies, grabbable flowers and soundscape
+- Tracked head and wand in every frame, fed by a tracking bridge that speaks ART DTrack, OptiTrack NatNet and VRPN with a calibration into the CAVE frame; shared application state replicated by the Manager; input from keyboards, mice, gamepads and the wand's buttons through a device-independent action layer; one node designated as the sound output
+- Multi-screen nodes placed with the Window Management API or kiosk Chrome
+- Simulator with live stereo controls and a 3D overview of screens, head and frusta
+
+Not yet: Vicon DataStream, OSC and VMC trackers, a guided tracker calibration, WebGPU renderer, warp and blend, adapters for existing three.js or WebXR apps.
+
+## Quick start
+
+Requires Node.js 20 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173/simulator.html?config=cave-3m> for the simulator, or `?config=wall-3x1` for a display wall. Press `H` for the keys.
+
+For a real cluster, start the Manager and open one node page per display:
+
+```sh
+npm run manager -- --config cave-3m
+npm run tracker -- --config dtrack      # optional: head and wand from a tracking system
+```
+
+```
+http://<host>:5173/node.html?node=front&manager=ws://<manager-host>:8765
+```
+
+## Documentation
+
+- [Running](Running): simulator, keys, cluster mode, kiosk launch, multi-screen nodes, stereo modes
+- [Deployment](Deployment): from a laptop to a one-PC CAVE to a full cluster, step by step
+- [Configuration files](Configuration): describing an installation in JSON
+- [Input devices](Input): keyboard, mouse, gamepads, input on nodes
+- [Tracking](Tracking): the tracking bridge for DTrack, NatNet and VRPN, calibration, wand buttons
+- [Applications](Applications): the bundled apps and their options, a step-by-step guide to adding one, and notes on Crayoland, the OpenVDB and the MapLibre apps
+- [Development notes](Development): technology, repository layout, frame protocol, testing tools
+- [Specification](Specification): design document, research notes and roadmap
+
+## Technology
+
+TypeScript, Vite, three.js on WebGL2, WebSocket transport, zod for configuration, MapLibre GL JS for maps, and in-house OpenVDB decoders. The Manager runs on Node.js.
+
+## License
+
+BSD 3-Clause, see [LICENSE](https://github.com/renambot/webcave/blob/main/LICENSE). Third-party assets keep their own terms: the Damaged Helmet model is CC BY 4.0 (see `public/models/README.md`), map tiles come from OpenFreeMap with OpenStreetMap data (attribution required), and the sample volumes in `public/volumes/` are local files not included in the repository.
+
+Crayoland, its crayon drawings, sounds and world data in `public/crayoland/`, are by Dave Pape and the Electronic Visualization Laboratory, University of Illinois at Chicago (1995), and remain theirs; they are included for the port and are not covered by this repository's license (see `public/crayoland/README.md`).
+
+## Trademarks
+
+CAVE (Cave Automatic Virtual Environment) and its successor, CAVE2, are registered trademarks owned by the Board of Trustees of the University of Illinois.
