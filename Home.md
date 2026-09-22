@@ -46,7 +46,7 @@ http://<host>:5173/node.html?node=front&manager=ws://<manager-host>:8765
 ## Documentation
 
 - [Running](Running): simulator, keys, cluster mode, headset viewer, kiosk launch, multi-screen nodes, stereo modes
-- [Deployment](Deployment): from a laptop to a one-PC CAVE to a full cluster, step by step
+- [Deployment](Deployment): from a laptop to a one-PC CAVE to a full cluster, step by step; Docker images and a reverse proxy with a base path
 - [Configuration files](Configuration): describing an installation in JSON
 - [Input devices](Input): keyboard, mouse, gamepads, input on nodes
 - [Tracking](Tracking): the tracking bridge for DTrack, NatNet and VRPN, calibration, wand buttons
