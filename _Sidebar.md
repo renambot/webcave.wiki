@@ -1,4 +1,4 @@
-**WebCAVE**
+[![WebCAVE](images/brand/webcave-logo-dark.png)](Home)
 
 - [Home](Home)
 - [Running](Running)
